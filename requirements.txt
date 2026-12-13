@@ -1,0 +1,22 @@
+# Interactive hybrid search system - Python 3.11 (developed and tested with 3.11.9 on Windows 11)
+#
+# PyTorch is installed first, from the index that matches the machine:
+#   GPU (CUDA 12.6):  pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+#   CPU only:         pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+# then:               pip install -r requirements.txt
+#
+# The LLM for query expansion runs in Ollama (https://ollama.com), installed separately:
+#   ollama pull llama3.2:3b
+sentence-transformers==6.3.0   # BGE-M3 bi-encoder and BGE cross-encoder
+faiss-cpu==1.16.1              # nearest-neighbour search over the document embeddings
+bertopic==0.17.4               # result clustering (UMAP + HDBSCAN + c-TF-IDF)
+umap-learn==0.6.0
+hdbscan==0.8.44
+scikit-learn==1.9.1
+scipy==1.17.1                  # paired t-test in the evaluation
+numpy==2.4.6
+nltk==3.10.4                   # Porter stemmer of the homework tokenizer (no corpus download needed)
+fastapi==0.168.0               # Web API
+uvicorn[standard]==0.56.0
+httpx==0.29.0                  # Ollama client, BEIR download
+pytest==9.2.0                  # unit tests

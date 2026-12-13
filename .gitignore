@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloaded collections, indexes and embeddings - rebuilt by scripts/prepare_data.py and scripts/build_dense.py
+data/
+
+# the instructor's assignment slides: not ours to publish
+proposal.pptx
+
+# front end
+frontend/node_modules/
+frontend/dist/
