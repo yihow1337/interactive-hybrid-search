@@ -349,9 +349,6 @@ tests/                test_core.py（檢索核心與各演算法）、test_api.p
 results/              evaluation.json / evaluation.md / runs/*.trec（TREC 格式的排序結果）
 data/                 資料集、索引與向量（由 scripts 產生，不納入版本控制）
 docs/                 README 使用的介面截圖
-slides/               12/16 報告投影片：presentation.pptx（備忘稿是中文逐字稿）、presentation.pdf、逐字稿.md；
-                      英文版：script_en.md、presentation_en_notes.pptx（同一份投影片，備忘稿是英文逐字稿）；
-                      demo 影片的旁白稿：demo逐字稿.md、demo_script_en.md（影片檔 *.mp4 不放在這個 repo）
 start.bat / start.ps1 啟動腳本
 ```
 
