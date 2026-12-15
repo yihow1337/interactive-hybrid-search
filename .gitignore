@@ -9,6 +9,9 @@ data/
 # the instructor's assignment slides: not ours to publish
 proposal.pptx
 
+# demo videos stay on the presenter's computer (large files; not published)
+slides/*.mp4
+
 # front end
 frontend/node_modules/
 frontend/dist/

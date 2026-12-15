@@ -3,12 +3,12 @@
 資訊檢索（Information Retrieval）期末專案 — Option 1（系統專案）
 國立臺北科技大學 資訊工程系，2026 年秋季
 
-| 組員 | 學號 | 分工（依 proposal） |
+| 組員 | 學號 | 分工 |
 |---|---|---|
 | 邱翊豪 | 112590044 | 後端、混合檢索、神經重排序、Rocchio 相關回饋、評估 |
 | 林維信 | 112590011 | 查詢擴展、分群與視覺化、React 介面、測試資料 |
-| 陳冠宇 | 112590025 | （待補） |
-| 廖威昌 | 112590031 | （待補） |
+| 陳冠宇 | 112590025 | 投影片與講稿、demo 影片 |
+| 廖威昌 | 112590031 | 系統測試、評估結果整理、文件（README） |
 
 本專案把作業（HW#1–#3）的檢索系統原型擴充成一個互動式搜尋系統：**沿用作業的倒排索引與 BM25 排序核心**，
 在其上加入 proposal 承諾的五項功能，並以 Web 介面（FastAPI + React）呈現。
@@ -350,7 +350,8 @@ results/              evaluation.json / evaluation.md / runs/*.trec（TREC 格�
 data/                 資料集、索引與向量（由 scripts 產生，不納入版本控制）
 docs/                 README 使用的介面截圖
 slides/               12/16 報告投影片：presentation.pptx（備忘稿是中文逐字稿）、presentation.pdf、逐字稿.md；
-                      英文版：script_en.md、presentation_en_notes.pptx（同一份投影片，備忘稿是英文逐字稿）
+                      英文版：script_en.md、presentation_en_notes.pptx（同一份投影片，備忘稿是英文逐字稿）；
+                      demo 影片的旁白稿：demo逐字稿.md、demo_script_en.md（影片檔 *.mp4 不放在這個 repo）
 start.bat / start.ps1 啟動腳本
 ```
 

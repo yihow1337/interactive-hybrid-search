@@ -3,9 +3,10 @@
 An Interactive Hybrid Search System with Relevance Feedback and Search-Result Clustering  
 邱翊豪 112590044・林維信 112590011・陳冠宇 112590025・廖威昌 112590031
 
-- Slides: `presentation_en_notes.pptx` is the same deck as `presentation.pptx`, with this script in the speaker notes. The Chinese script is in `逐字稿.md` and in the notes of `presentation.pptx`.
-- Estimated time: slides 8 min 30 s + demo 5 min 20 s = **about 13 min 45 s** at 130 words a minute; the demo figure includes about 105 s of clicking and waiting. At a slower 115 words a minute it is about 15 min 20 s, so at that pace use the cut list at the end. The limit is 15 minutes: rehearse once with a timer.
-- Suggested split: 翊豪 takes slides 1–5 and 9–12 (about 7 min), 維信 takes slides 6–7 and the demo (about 6 min 45 s). This is only a suggestion. If one person presents, delete the lines marked [Hand-over].
+- Slides: `presentation_en_notes.pptx` is the same deck as `presentation.pptx`, with this script in the speaker notes (the notes of slide 8 say how to play the demo video). The Chinese script is in `逐字稿.md` and in the notes of `presentation.pptx`.
+- The demo is a recorded video with its own English narration and subtitles, `demo_3min_en_sub_v3.mp4` (2 min 54 s; `demo_3min_en_v3.mp4` is the same without subtitles). The voice is synthesized from a recording of a team member's own voice, so nobody reads while it plays. What it says is in `demo_script_en.md`; that file also has short lines to read yourself with the silent `demo_3min.mp4` if the sound cannot be used.
+- Estimated time: slides 8 min 30 s + demo 3 min 15 s = **about 11 min 45 s** at 130 words a minute; the demo figure is the video (2 min 54 s) plus switching windows and the closing lines. At a slower 115 words a minute it is about 12 min 55 s. The limit is 15 minutes: rehearse once with a timer.
+- Suggested split: 翊豪 takes slides 1–5 and 9–12 (about 7 min), 維信 takes slides 6–7 and the demo (about 4 min 45 s). This is only a suggestion. If one person presents, delete the lines marked [Hand-over].
 - The script uses short sentences and easy words. The names on the slides (BM25, RRF, cross-encoder, Rocchio …) are kept; the tables below show how to say them.
 - Text in [square brackets] is a direction. Do not read it out.
 - The names in the first sentence are written in Chinese: say them the way you normally introduce yourselves in English.
@@ -29,7 +30,6 @@ An Interactive Hybrid Search System with Relevance Feedback and Search-Result Cl
 | ClueWeb09 | "clue web oh nine" |
 | SQLite | "S-Q-lite" |
 | llama 3.2 | "llama three point two" |
-| 112590044 | digit by digit |
 | p-value 0.062 | "p value, zero point zero six two" |
 | α, β, γ (Q&A) | "alpha, beta, gamma" |
 | HNSW (Q&A) | "H-N-S-W" |
@@ -54,44 +54,43 @@ Words to practise (the part in capitals is the strong part):
 | milliseconds | MIL-ih-sek-undz |
 | obesity | oh-BEE-sih-tee |
 | diabetes | dye-uh-BEE-teez |
-| insulin, glucose | IN-suh-lin, GLOO-kohs |
+| insulin | IN-suh-lin |
 | vegan diets | VEE-gun DYE-uts |
 
 ## Before the talk
 
-1. Run `start.bat`, open `http://127.0.0.1:8000`, and wait for the green **models ready** at the top right.
-2. Check that it also says **LLM on**. If it says LLM off, Ollama is not running: start Ollama (or run `ollama list` in a terminal) and reload the page. If it still does not come up, click the RM3 term "glucose" in demo step 4.
-3. Warm up with one search on NFCorpus (`trans fats`) and one on ClueWeb09 (`open source AND linux`). **Do not warm up with the demo queries**, and do not rehearse the demo in the same server run: the cross-encoder scores are cached, so a repeated query shows re-ranking taking only a few milliseconds, and the line "almost all of it is the cross-encoder" would no longer match the screen. After rehearsing, restart `start.bat` and warm up again.
-4. Set the browser zoom to about 125% so the back row can read it, and set Collection back to NFCorpus.
-5. The demo numbers were measured on this computer on 2026-12-13. With the same settings and the same marked documents, the screen shows the same numbers.
+1. Open `demo_3min_en_sub_v3.mp4` (it is in the same folder as this script) in a video player: full screen, paused at the start, repeat off, sound on. Play a few seconds in the room to check that it can be heard, then go back to the start.
+2. At slide 8, switch to the player and press play. The video speaks for itself. When it ends, switch back to the slides and say the closing lines.
+3. If the sound cannot be used, play the silent `demo_3min.mp4` and read the short lines under "Without sound" in `demo_script_en.md`.
+4. If you want to show the live system in Q&A: run `start.bat` before the talk and wait for the green **models ready** at the top right.
 
 ## Timing
 
 | Slide | Content | Speaker | Estimate |
 |---|---|---|---|
-| 1 | Title | 翊豪 | 20 s |
+| 1 | Title | 翊豪 | 25 s |
 | 2 | From homework prototype to interactive search system | 翊豪 | 40 s |
 | 3 | The pipeline | 翊豪 | 45 s |
 | 4 | Hybrid search and re-ranking (functions 1 and 2) | 翊豪 | 50 s |
 | 5 | Relevance feedback (function 3) | 翊豪 | 1 min 05 s |
 | 6 | Query expansion (function 4) | 維信 | 50 s |
-| 7 | Clustering and the topic map (function 5) | 維信 | 35 s |
-| 8 | Live demo | 維信 | 5 min 20 s |
+| 7 | Clustering and the topic map (function 5) | 維信 | 40 s |
+| 8 | Demo video | 維信 | 3 min 15 s |
 | 9 | Results: search | 翊豪 | 1 min 05 s |
 | 10 | Results: relevance feedback | 翊豪 | 1 min |
 | 11 | Lessons and limits | 翊豪 | 45 s |
 | 12 | Summary | 翊豪 | 30 s |
-| | Total | | **13 min 45 s** |
+| | Total | | **11 min 45 s** |
 
 ## Slide 1: Title
 
-*翊豪 · about 20 s*
+*翊豪 · about 25 s*
 
 Hello, Professor, and hello, everyone. I'm 邱翊豪, and these are my teammates: 林維信, 陳冠宇 and 廖威昌.
 
 Our project is Option 1, a system project. We took our homework search system and made it a hybrid search system with user feedback.
 
-On the right is the real system. We will show it live.
+On the right is the real system. We will show it in a short video.
 
 ## Slide 2: From homework prototype to interactive search system
 
@@ -159,93 +158,23 @@ So we have four guards: the user decides, at most 10 terms, lower weights for ne
 
 ## Slide 7: Clustering and the topic map (function 5)
 
-*維信 · about 35 s*
+*維信 · about 40 s*
 
 The fifth function is clustering. We use the saved vectors of the top 100 results again. UMAP makes the vectors smaller, HDBSCAN finds the groups, and c-TF-IDF gives each group a label. It takes about 0.3 seconds.
 
 On the right is a real topic map, with topics like vegan diets, meat and eggs, and insulin resistance. Each group has its own colour and shape, so the map works without colour.
 
-Now, the real system.
+Now, a short video of the real system.
 
-## Slide 8: Live demo
+## Slide 8: Demo video
 
-*維信 · about 5 min 20 s*
+*維信 · video 2 min 54 s*
 
-### Step 1: Hybrid search and re-ranking (SciFact) (about 1 min 20 s)
+[Play `demo_3min_en_sub_v3.mp4`. It has its own narration; the text is in `demo_script_en.md`. When the video ends, switch back to the slides and say:]
 
-> **Do**　In **Collection** choose SciFact. Click **BM25** and turn **Neural re-ranking** off first, then click the first sample query: "Obesity is determined solely by environmental factors."
-
-I start with SciFact. The query is a science claim about obesity. It is a test query, so nDCG is shown live.
-
-With BM25 only: 0.215. The first relevant document is at rank 7, because the relevant studies share few words with the query.
-
-> **Do**　Click **Dense**
-
-Dense search finds the meaning: 0.497.
-
-> **Do**　Click **Hybrid**
-
-Hybrid combines both lists: 0.606. This first result was rank 7 in BM25 and rank 2 in dense. Now it is rank 1.
-
-> **Do**　Turn **Neural re-ranking** on
-
-With the cross-encoder on: 0.666, and the top two results are both relevant. Each result shows its rank at every step, and this row shows the time of each step. Most of the time is the cross-encoder.
-
-### Step 2: Topic map (NFCorpus) (about 45 s)
-
-> **Do**　In **Collection** choose NFCorpus and click the sample query "Diabetes as a Disease of Fat Toxicity" (the mode is still Hybrid with re-ranking)
-
-Next, NFCorpus. This query is about diabetes and fat. The topic map puts the top 100 results into 8 groups, such as vegan diets and insulin resistance. The star is the query.
-
-> **Do**　In the legend click "resistance, insulin, liver" → click **By topic** → when done, click **show all** and go back to **Ranked list**
-
-When I click a topic name, the list only shows that group. "By topic" shows the results group by group.
-
-### Step 3: Relevance feedback (about 1 min 15 s)
-
-Here nDCG starts at only 0.122. In the top 10, only ranks 8 and 9 are relevant.
-
-> **Do**　Click **Not relevant** on results 1, 2 and 3; scroll down and click **Relevant** on results 8 and 9 (the ones with the "judged relevant" tag); scroll back up and click **Search again with feedback**
-
-I mark the first three as not relevant, and 8 and 9 as relevant. Then I search again with feedback.
-
-nDCG goes up to 0.431. The two marked documents are at the top, and a new relevant document shows up at rank 9.
-
-The sparse query vector has new green terms, like insulin and glucose. And the star has moved toward the relevant documents.
-
-One note: this live score also counts the documents I just marked. Our real test does not count them.
-
-### Step 4: Query expansion (about 25 s)
-
-> **Do**　In **Query expansion**, under **From the LLM**, click "insulin resistance" (if the LLM is off: click "glucose" under **From the top results** and say 0.454)
-
-Now expansion. The top row is from RM3. The bottom row is from the LLM. I click "insulin resistance". The system searches again, and nDCG goes to 0.446. One more click removes the term.
-
-### Step 5: Spelling, phrase and Boolean queries (about 40 s)
-
-> **Do**　Type `diabtes insullin` in the search box and press Enter; then click "diabetes insulin" after **Did you mean**
-
-If I type a wrong spelling, like this, the system shows "Did you mean". One click fixes it.
-
-> **Do**　Type `"insulin resistance" AND obesity` and press Enter
-
-Phrase and Boolean queries work too. I put "insulin resistance" in quotes, and add AND obesity. Now only 47 results are left, and each has the phrase and the word obesity.
-
-### Step 6: The homework collection, ClueWeb09 (about 55 s)
-
-> **Do**　In **Collection** choose ClueWeb09 (homework) and click the sample query "arnold arboretum"
-
-Last, the homework's ClueWeb09: more than 31,000 web pages, on our homework index. This sample query is the name of a garden, and the top three results are the garden's own pages. Everything works here too.
-
-> **Do**　Click the sample query "112590044" (skip this query if time is short)
-
-One more: a student ID, 112590044. Dense search puts this page at rank 81. BM25 puts it at rank 1, and the final rank is 1. This is why we kept the inverted index.
-
-That is the end of the demo.
+An exact string like this needs the inverted index. This is why we do hybrid search. That is the end of the demo.
 
 [Hand-over: delete if one person presents] Back to my teammate for the results.
-
-[If the live demo fails, go to the last appendix slide and talk through the screenshots in the same order.]
 
 ## Slide 9: Results: search
 
@@ -343,11 +272,10 @@ Click the same button again to remove the mark. "Clear" removes all marks. You c
 
 ## If you run short of time
 
-Drop these in order. Together they save about 1 min 15 s.
+Drop these in order. Together they save about 1 min 05 s.
 
-1. Demo step 6: the student-ID query (about 25 s)
-2. Demo step 5: the wrong spelling; keep only the phrase query (about 15 s)
-3. Slide 4: the second idea (about 10 s)
-4. Slide 9: the two sentences about the dark grey bar (about 10 s)
-5. Slide 11: the last sentence (the last two limits) (about 10 s)
-6. Slide 2: the last sentence (the corner numbers) (about 5 s)
+1. Demo: stop the video at 2:28, after step 5. Do not show step 6 (ClueWeb09); just say "That is the end of the demo." (about 35 s)
+2. Slide 4: the second idea (about 10 s)
+3. Slide 9: the two sentences about the dark grey bar (about 10 s)
+4. Slide 11: the last sentence (the last two limits) (about 10 s)
+5. Slide 2: the last sentence (the corner numbers) (about 5 s)
